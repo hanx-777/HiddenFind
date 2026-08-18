@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">HiddenFind magnifying glass and collapsed chevron</title>
+  <rect width="128" height="128" rx="26" fill="#2457d6"/>
+  <circle cx="53" cy="53" r="29" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="10"/>
+  <path d="M74 74L102 102" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="12"/>
+  <path d="M39 47L53 61L67 47" fill="none" stroke="#ffad42" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+</svg>

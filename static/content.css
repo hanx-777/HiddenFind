@@ -1,0 +1,19 @@
+::highlight(hiddenfind-all) {
+  color: inherit;
+  background-color: rgba(229, 182, 104, 0.48);
+}
+
+::highlight(hiddenfind-current) {
+  color: inherit;
+  background-color: rgba(181, 83, 52, 0.66);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::highlight(hiddenfind-all) {
+    background-color: rgba(229, 182, 104, 0.42);
+  }
+
+  ::highlight(hiddenfind-current) {
+    background-color: rgba(226, 133, 99, 0.62);
+  }
+}

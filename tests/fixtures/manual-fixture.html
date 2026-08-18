@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HiddenFind Manual Fixture</title>
+    <style>
+      :root { font: 16px/1.5 system-ui, sans-serif; color: #17202a; background: #f5f7fa; }
+      body { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+      h1 { margin-bottom: 4px; }
+      .intro { color: #596579; }
+      section, details { margin: 16px 0; padding: 16px; border: 1px solid #d6dde8; border-radius: 8px; background: white; }
+      code { color: #8a3b12; }
+      .display-none { display: none; }
+      .visibility-hidden { visibility: hidden; }
+      .content-visibility-hidden { content-visibility: hidden; }
+      #large-match-fixture span { display: block; }
+    </style>
+  </head>
+  <body>
+    <h1>HiddenFind manual acceptance fixture</h1>
+    <p class="intro">Every section uses a deterministic keyword from the product specification.</p>
+
+    <section>
+      <h2>1. Visible content</h2>
+      <p><code>hf-visible-alpha</code> is visible and must not cause a page mutation.</p>
+    </section>
+
+    <details>
+      <summary>Advanced settings</summary>
+      <p><code>hf-details-bravo</code> authentication timeout</p>
+    </details>
+
+    <details>
+      <summary>Outer nested section</summary>
+      <div hidden>
+        <p><code>hf-nested-india</code> requires both layers to be revealed.</p>
+      </div>
+    </details>
+
+    <section hidden>
+      <h2>4. Hidden attribute</h2>
+      <p><code>hf-hidden-charlie</code></p>
+    </section>
+
+    <section aria-hidden="true">
+      <h2>5. ARIA hidden</h2>
+      <p><code>hf-aria-delta</code></p>
+    </section>
+
+    <section class="display-none">
+      <h2>6. Display none</h2>
+      <p><code>hf-display-echo</code></p>
+    </section>
+
+    <section class="visibility-hidden">
+      <h2>7. Visibility hidden</h2>
+      <p><code>hf-visibility-foxtrot</code></p>
+    </section>
+
+    <section class="content-visibility-hidden">
+      <h2>8. Content visibility hidden</h2>
+      <p><code>hf-content-lima</code></p>
+    </section>
+
+    <button type="button" aria-expanded="false" aria-controls="controlled-panel">Deployment options</button>
+    <section id="controlled-panel" hidden>
+      <h2>9. ARIA controlled region</h2>
+      <p><code>hf-controller-mike</code></p>
+    </section>
+
+    <details>
+      <summary>Multiple results</summary>
+      <p><code>hf-multiple-juliet</code> first result.</p>
+      <p><code>hf-multiple-juliet</code> second result.</p>
+      <p><code>hf-multiple-juliet</code> third result.</p>
+    </details>
+
+    <section>
+      <h2>11. Open shadow root</h2>
+      <div id="shadow-host"></div>
+    </section>
+
+    <script>
+      const fixtureHost = document.getElementById("shadow-host");
+      if (fixtureHost) {
+        const fixtureShadow = fixtureHost.attachShadow({ mode: "open" });
+        const fixtureDetails = document.createElement("details");
+        const fixtureSummary = document.createElement("summary");
+        fixtureSummary.textContent = "Shadow settings";
+        const fixtureParagraph = document.createElement("p");
+        fixtureParagraph.textContent = "hf-shadow-golf inside an open shadow root";
+        fixtureDetails.append(fixtureSummary, fixtureParagraph);
+        fixtureShadow.append(fixtureDetails);
+      }
+    </script>
+
+    <script type="application/json">{"excluded":"hf-script-november"}</script>
+    <style>.hf-style-oscar::before { content: "hf-style-oscar"; }</style>
+    <template><p>hf-template-papa</p></template>
+    <noscript>hf-noscript-quebec</noscript>
+
+    <dialog>
+      <p><code>hf-dialog-hotel</code> must not be force-opened.</p>
+    </dialog>
+
+    <section hidden>
+      <h2>14. Unicode</h2>
+      <p><code>hf-unicode-romeo</code> 隐藏内容测试 · café résumé · Пример скрытого текста</p>
+      <p>Aİ<code>hf-unicode-offset</code> verifies lowercase expansion offset mapping.</p>
+    </section>
+
+    <section id="large-match-fixture" hidden>
+      <h2>15. Match limit</h2>
+    </section>
+    <script>
+      const fixtureLargeSection = document.getElementById("large-match-fixture");
+      if (fixtureLargeSection) {
+        for (let fixtureIndex = 1; fixtureIndex <= 205; fixtureIndex += 1) {
+          const fixtureMatch = document.createElement("span");
+          fixtureMatch.textContent = `hf-limit-kilo occurrence ${fixtureIndex}`;
+          fixtureLargeSection.append(fixtureMatch);
+        }
+      }
+    </script>
+
+    <section hidden>
+      <h2>16. Hidden application menu safety</h2>
+      <div role="unknown MENU presentation" style="display: block;">
+        <p><code>hf-menu-safety-sierra</code> must not force a tokenized application menu open.</p>
+      </div>
+    </section>
+
+    <section id="large-text-fixture" hidden>
+      <h2>17. Large page truncation</h2>
+      <p id="large-text-before-limit"></p>
+      <p><code>hf-char-cap-tango</code> sits after the text-character scan budget.</p>
+    </section>
+    <script>
+      const fixtureLargeText = document.getElementById("large-text-before-limit");
+      if (fixtureLargeText) {
+        fixtureLargeText.textContent = "x".repeat(5_000_000);
+      }
+    </script>
+
+    <details id="shadow-summary-details">
+      <summary>Visible shadow summary <span id="shadow-summary-host"></span></summary>
+      <p>This details body remains collapsed.</p>
+    </details>
+    <script>
+      const fixtureSummaryHost = document.getElementById("shadow-summary-host");
+      if (fixtureSummaryHost) {
+        const fixtureSummaryShadow = fixtureSummaryHost.attachShadow({ mode: "open" });
+        fixtureSummaryShadow.textContent = "hf-summary-shadow-victor";
+      }
+    </script>
+
+    <section hidden>
+      <h2>19. SVG text inside a hidden HTML container</h2>
+      <svg viewBox="0 0 520 30" role="img" aria-label="Hidden SVG fixture">
+        <text x="0" y="20">hf-svg-whiskey</text>
+      </svg>
+    </section>
+
+    <section hidden>
+      <h2>20. Context-sensitive Unicode lowercase</h2>
+      <p><code>ΟΣ</code></p>
+    </section>
+  </body>
+</html>

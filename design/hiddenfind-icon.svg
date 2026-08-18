@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">HiddenFind icon</title>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#B55334"/>
+  <circle cx="51" cy="51" r="27" fill="none" stroke="#FFFCF7" stroke-width="10"/>
+  <path d="M70 70 101 101" fill="none" stroke="#FFFCF7" stroke-linecap="round" stroke-width="11"/>
+  <path d="M39 45 L54 60 L69 45" fill="none" stroke="#2B2825" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+</svg>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HiddenFind popup visual fixture</title>
+    <link rel="stylesheet" href="../../static/popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>⌄</span></div>
+        <div>
+          <h1>HiddenFind</h1>
+          <p>Find what Ctrl+F misses</p>
+        </div>
+      </header>
+
+      <form class="search-form">
+        <label for="query">Search hidden text</label>
+        <div class="search-row">
+          <input id="query" type="search" value="advanced options">
+          <button class="primary" type="button">Find</button>
+        </div>
+      </form>
+
+      <section class="feedback" aria-label="Search result">
+        <p class="status">Hidden content found.</p>
+        <div class="counts">
+          <span class="hidden-count">✓ 2 hidden matches</span>
+          <span>1 visible match</span>
+        </div>
+      </section>
+
+      <section class="current-result">
+        <div class="result-heading">
+          <strong id="position">1 of 2</strong>
+          <span id="result-label">Inside: Advanced settings</span>
+        </div>
+        <p class="context">“Choose an option that is normally collapsed.”</p>
+      </section>
+
+      <div class="navigation">
+        <button class="navigation-previous" type="button">← Previous</button>
+        <button class="navigation-next" type="button">Next →</button>
+      </div>
+      <button class="restore" type="button">Restore page</button>
+
+      <footer>100% local <span aria-hidden="true">·</span> Current page only</footer>
+    </main>
+  </body>
+</html>

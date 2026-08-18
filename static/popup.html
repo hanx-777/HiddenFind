@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HiddenFind</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>⌄</span></div>
+        <div>
+          <h1>HiddenFind</h1>
+          <p>Find what Ctrl+F misses</p>
+        </div>
+      </header>
+
+      <form id="search-form" class="search-form">
+        <label for="query">Search hidden text</label>
+        <div class="search-row">
+          <input
+            id="query"
+            name="query"
+            type="search"
+            placeholder="Search hidden text…"
+            autocomplete="off"
+            spellcheck="false"
+            autofocus
+          >
+          <button id="find-button" class="primary" type="submit">Find</button>
+        </div>
+      </form>
+
+      <section class="feedback" aria-label="Search result">
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="counts">
+          <span id="hidden-count" class="hidden-count"></span>
+          <span id="visible-count"></span>
+        </div>
+        <p id="limit-note" class="note"></p>
+        <p id="capability-note" class="note"></p>
+      </section>
+
+      <section id="current-result" class="current-result" hidden>
+        <div class="result-heading">
+          <strong id="position"></strong>
+          <span id="result-label"></span>
+        </div>
+        <p id="result-context" class="context"></p>
+      </section>
+
+      <div id="navigation" class="navigation" hidden>
+        <button id="previous-button" class="navigation-previous" type="button">← Previous</button>
+        <button id="next-button" class="navigation-next" type="button">Next →</button>
+      </div>
+      <button id="restore-button" class="restore" type="button" hidden>Restore page</button>
+
+      <footer>100% local <span aria-hidden="true">·</span> Current page only</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
