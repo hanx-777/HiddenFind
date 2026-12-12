@@ -1,3 +1,40 @@
+<div align="center">
+  <img src="./docs/assets/showcase/promo-marquee-1400x560.png" alt="HiddenFind — Find what Ctrl+F misses" width="100%" />
+  <br />
+  <br />
+  <img src="https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome MV3" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vitest-Tested-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Privacy-100%25_Local_%26_activeTab_Only-1a7f37?style=flat-square" alt="Privacy" />
+  <br />
+  <sub>
+    <a href="#development">Development</a> ·
+    <a href="#how-it-works">How it works</a> ·
+    <a href="#permissions">Permissions</a> ·
+    <a href="#中文简介">中文简介</a> ·
+    <a href="./PRIVACY.md">Privacy</a>
+  </sub>
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="./docs/assets/showcase/01-find-hidden-content.png" alt="Find hidden DOM content" width="100%" /><br />
+      <sub><b>1. Find Hidden Text</b></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./docs/assets/showcase/02-navigate-and-restore.png" alt="Reveal, navigate, and restore" width="100%" /><br />
+      <sub><b>2. Reveal &amp; Restore</b></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./docs/assets/showcase/03-private-by-design.png" alt="Private by design" width="100%" /><br />
+      <sub><b>3. Private by Design</b></sub>
+    </td>
+  </tr>
+</table>
+
 # HiddenFind
 
 HiddenFind is a small Chrome extension that finds text Chrome Ctrl+F can miss because it is inside collapsed or hidden page content. It searches the active page after an explicit user action, safely reveals a selected hidden result, scrolls to it, highlights it, and can restore its own changes.
@@ -116,3 +153,13 @@ npm run check
 12. Basic case folding uses JavaScript `toLowerCase()` rather than locale-aware collation.
 
 See [PRIVACY.md](PRIVACY.md) for the privacy policy and [STORE_LISTING.md](STORE_LISTING.md) for draft store copy.
+
+---
+
+## 中文简介
+
+**HiddenFind** 是一个轻量、100% 本地运行的 Chrome Manifest V3 扩展，用来搜索浏览器原生 `Ctrl+F` 容易遗漏的**页面折叠或隐藏 DOM 文本**。
+
+- **适用场景**：已加载进当前页面 DOM、但位于折叠 `<details>`、`hidden` 属性、`aria-hidden="true"`、`aria-expanded="false"`、`display: none`、`visibility: hidden`、`content-visibility: hidden` 或开放 Shadow Root 中的文字。
+- **最小权限与可逆还原**：仅在用户显式点击时通过 `activeTab` + `scripting` 临时注入搜索脚本；不会乱点页面上的“展开/加载更多”按钮，也不会上传任何数据。点击 **Restore** 即可精准撤销 HiddenFind 写入的属性与样式覆盖。
+- **本地构建**：运行 `npm install && npm run check && npm run build`，在 Chrome 扩展管理页开启开发者模式并加载 `dist/` 目录即可使用。
